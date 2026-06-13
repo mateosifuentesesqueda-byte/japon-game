@@ -1,0 +1,199 @@
+# ======================================================
+# 🎌 Aventura en JAPON! 🎌
+# Prueba de que aprendi python q seria nada 💔🥀
+# Creado en una tarde de uhh mayo del 2026
+# ======================================================
+
+import random
+import time
+
+# =================================
+#FUNCIONES!
+# =================================
+
+def escribir(texto):
+    for letra in texto:
+        print(letra, end="", flush = True)
+        time.sleep(0.05)
+    print()
+
+def separador():
+    print("\n" + "=" * 40 + "\n")
+
+# =================================
+# INTRO
+# =================================
+
+separador()
+escribir("Bievenido a japon bro, alfin ya no estas en latam.")
+nombre = input("¿Cuál es tu nombre? 🤷 \n")
+separador() 
+
+# ================================
+# generador de nombre anime
+# ================================
+adjetivos = ["shadow","Thunder","Valiente","Golden"]
+nombre = ["toriyama","wuanchum","Goku","Wachin wachun","wong wi"]
+
+nombre_anime = random.choice(adjetivos) + " " + random.choice(nombre)
+
+escribir(f"Tu nombre japones es: {nombre_anime}")
+
+#=================================
+#Omikuji (Fortuna)
+#=================================
+
+fortunas = [
+    "Gran suerte esta tarde",
+    "Suerte moderada",
+    "Mala suerte, ten cuidado",
+    "Suerte extrema, ¡felicidades!",
+    "Suerte inesperada, ¡prepárate!",
+    "No salgas de la cama"
+]
+
+separador()
+input("Prsiona enter para recibir tu fortuna Japonesa... 🎴")
+
+escribir(random.choice(fortunas))
+
+#==================================
+# Trivia de Japón
+#==================================
+
+separador()
+escribir("Trivia japonesa")
+
+
+puntos = 0
+
+# Pregunta 1
+
+respuesta = input("1. ¿Cual es la capital de Japon?")
+
+if respuesta.lower() == "tokio":
+    puntos += 1
+    escribir("¡Correcto!")
+else:
+    escribir("Incorrecto. La respuesta correcta es Tokio.")
+
+separador()
+
+# Pregunta 2
+
+respuesta = input("2. ¿Cuál es el plato tradicional japonés hecho de arroz y pescado crudo?")
+
+if respuesta.lower() == "sushi":
+    puntos += 1
+    escribir("¡Correcto!")
+else:
+    escribir("Incorrecto. La respuesta correcta es Sushi.")
+
+separador()
+
+# Pregunta 3
+
+respuesta = input("3. ¿Qué arte marcial japonesa se centra en la lucha con espadas?")
+
+if respuesta.lower() == "kendo":
+    puntos += 1
+    escribir("¡Correcto!")
+else:
+    escribir("Incorrecto. La respuesta correcta es Kendo.")
+
+separador()
+
+escribir(f"Tu puntaje final es: {puntos}")
+
+#=================================
+# Piedra papel katana
+#=================================
+
+separador()
+escribir("Vamos a jugar piedra papel katana contra un japonés")
+
+opciones = ["piedra", "papel", "katana"]
+
+cpu_opcion = random.choice(opciones)
+
+player_opcion = input("Elige piedra, papel o katana: ").lower()
+
+print("La cpu elegió:", cpu_opcion)
+
+if player_opcion == cpu_opcion:
+    escribir("¡Es un empate!")
+elif (
+    (player_opcion == "piedra" and cpu_opcion == "katana") or
+    (player_opcion == "papel" and cpu_opcion == "piedra") or
+    (player_opcion == "katana" and cpu_opcion == "papel")
+):
+    escribir("¡Ganaste!")
+else:
+    escribir("¡Perdiste!")
+
+# --------------------------------
+# Mini Tamagochi
+# --------------------------------
+
+separador()
+escribir ("cuida a tu tamagochi porque yo no te lo voy a cuidar amenos que me des dinero")
+
+hambre = 5
+energia = 5
+
+while True:
+    print(
+        f"""Hambre: {hambre} 
+        Energía: {energia}
+        """
+        1.alimentar
+        2.DORMIR
+        3.JUGAR
+        4.SALIR
+        
+    )
+    opcion = input(">")
+    
+    if opcion == "1":
+        hambre -= 1
+        escribir("tu tamagocho ya comio")"
+        
+    elif opcion == "2":
+        energia += 1
+        escribir("tu tamagocho ya durmio")
+    elif opcion == "3":
+        hambre += 1
+        energia -= 1
+    escribir("tu tamagocho ya jugo")
+    elif opcion == "4":
+    escribir("Adios!")
+    
+    break
+    
+    else:
+    escribir("Opción no válida, por favor elige una opción del 1 al 4.")
+
+    if hambre<= 0:
+    hambre = 0
+
+    if energia <= 0:
+    energia = 0
+   
+#--------------------------------
+# Hasta luego
+#--------------------------------
+    
+escribir ("Gracias por jugar {nombre}, espero que hayas disfrutado tu aventura en Japón! ¡Hasta luego!")
+escribir Tu nombre japonés era {nombre_anime}
+escribir(f"Tu puntaje en la trivia fue: {puntos}")
+     
+if puntos == 3:
+        escribir("¡Eres un experto en cultura japonesa!")
+        
+elif puntos >=2:
+    escribir("¡Tienes un buen conocimiento de Japón!")
+else:
+    escribir("¡Parece que necesitas aprender más sobre Japón!")
+        
+separador()
+print ("¡Gracias por jugar! ¡Hasta la próxima aventura.BAYYY!!!!")
